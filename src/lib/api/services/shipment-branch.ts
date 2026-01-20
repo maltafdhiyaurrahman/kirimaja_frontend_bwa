@@ -1,0 +1,26 @@
+import { handleAxiosError } from "@/lib/utils/error-handler";
+import { apiClient } from "../axios";
+import { type ScanShipmentResponse, type ShipmentBranchLogsResponse, type ScanShipmentRequest, type ShipmentBranchLog } from "../types";
+import type { AxiosErrorType } from "@/lib/utils/api-error-types";
+
+export const shipmentBranchService = {
+    async getAll(): Promise<ShipmentBranchLog[]> {
+        try {
+            const response = await apiClient.get<ShipmentBranchLogsResponse>('/shipments/branch/logs')
+            return response.data.data
+        } catch (error) {
+            const errorMessage = handleAxiosError(error as AxiosErrorType)
+            throw new Error(errorMessage)
+        }
+    },
+
+    async scan(data: ScanShipmentRequest): Promise<ShipmentBranchLog> {
+        try {
+            const response = await apiClient.post<ScanShipmentResponse>('/shipments/branch/scan', data)
+            return response.data.data
+        } catch (error) {
+            const errorMessage = handleAxiosError(error as AxiosErrorType)
+            throw new Error(errorMessage)
+        }
+    }
+}
