@@ -21,7 +21,6 @@ export interface ShipmentBranchLog {
 	shipment_id: number;
 	tracking_number: string;
 	branch_id: number;
-	tracking_type: string;
 	type: string;
 	status: string;
 	description: string;
